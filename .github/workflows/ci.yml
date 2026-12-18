@@ -45,6 +45,11 @@ jobs:
         working-directory: grass-adventure
         run: npm test
 
+      - name: Test Get the Wooley Mammoth Out of Magic Claw
+        if: ${{ !cancelled() }}
+        working-directory: get-the-wooley-mammoth-out-of-magic-claw
+        run: node --test tests/game.test.mjs
+
       - name: Prepare static site
         run: |
           install -Dm644 index.html _site/index.html
@@ -52,3 +57,4 @@ jobs:
           install -Dm644 porcupine-spikey/index.html _site/porcupine-spikey/index.html
           install -Dm644 -t _site/pandas-hideout pandas-hideout/{index.html,LICENSE}
           install -Dm644 -t _site/grass-adventure grass-adventure/{index.html,engine.js,game.js,style.css,LICENSE}
+          install -Dm644 -t _site/get-the-wooley-mammoth-out-of-magic-claw get-the-wooley-mammoth-out-of-magic-claw/{index.html,style.css,claw.mjs,game.mjs}
