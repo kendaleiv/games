@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Steer a magic claw past stars and rainbows to help Sweetheart the panda escape.">
+  <title>Get Sweetheart Out of Magic Claw</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.mjs"></script>
+</head>
+<body>
+  <svg class="art-library" aria-hidden="true" width="0" height="0">
+    <defs>
+      <linearGradient id="sky" x2="0.3" y2="1">
+        <stop stop-color="#342455"/>
+        <stop offset="1" stop-color="#62518c"/>
+      </linearGradient>
+      <linearGradient id="orb" x2="0.75" y2="1">
+        <stop stop-color="#fff5c3"/>
+        <stop offset=".45" stop-color="#ffcd69"/>
+        <stop offset="1" stop-color="#ef9361"/>
+      </linearGradient>
+      <g id="panda">
+        <ellipse cy="12" rx="16" ry="14" fill="#30263f"/>
+        <ellipse cy="15" rx="10" ry="9" fill="#fff7f2"/>
+        <ellipse cx="-11" cy="22" rx="7" ry="5" fill="#30263f"/>
+        <ellipse cx="11" cy="22" rx="7" ry="5" fill="#30263f"/>
+        <circle cx="-15" cy="-16" r="8" fill="#30263f"/>
+        <circle cx="15" cy="-16" r="8" fill="#30263f"/>
+        <circle cx="-15" cy="-16" r="3.5" fill="#b984a8"/>
+        <circle cx="15" cy="-16" r="3.5" fill="#b984a8"/>
+        <ellipse cy="-4" rx="21" ry="16" fill="#fff7f2" stroke="#30263f" stroke-width="1.5"/>
+        <ellipse cx="-8" cy="-4" rx="5" ry="6" transform="rotate(25 -8 -4)" fill="#30263f"/>
+        <ellipse cx="8" cy="-4" rx="5" ry="6" transform="rotate(-25 8 -4)" fill="#30263f"/>
+        <g fill="#fff7f2"><circle cx="-7" cy="-5" r="1.5"/><circle cx="7" cy="-5" r="1.5"/></g>
+        <path d="M-2 1q2-2 4 0L0 3Z" fill="#30263f"/>
+        <path d="M-3 4q3 4 6 0" fill="none" stroke="#30263f" stroke-linecap="round"/>
+        <ellipse cx="-13" cy="3" rx="3" ry="1.7" fill="#f3a6bc"/>
+        <ellipse cx="13" cy="3" rx="3" ry="1.7" fill="#f3a6bc"/>
+        <use href="#heart" transform="translate(0 16)"/>
+      </g>
+      <g id="rainbow" fill="none" stroke-width="3.5">
+        <path d="M-20 11a20 20 0 0 1 40 0" stroke="#ff9bb9"/>
+        <path d="M-16.5 11a16.5 16.5 0 0 1 33 0" stroke="#ffdc8a"/>
+        <path d="M-13 11a13 13 0 0 1 26 0" stroke="#a9edd5"/>
+        <path d="M-9.5 11a9.5 9.5 0 0 1 19 0" stroke="#b5baff"/>
+        <path d="M-23 13q0-5 4-5 1-6 5-5 5 0 5 5 5 0 5 5 0 4-5 4h-9q-5 0-5-4Z" fill="#fff4fa"/>
+        <path d="M23 13q0-5-4-5-1-6-5-5-5 0-5 5-5 0-5 5 0 4 5 4h9q5 0 5-4Z" fill="#fff4fa"/>
+      </g>
+      <g id="star">
+        <path d="m0-14 5 10 12 2-9 8 2 12L0 12l-10 6 2-12-9-8 12-2Z" fill="#ffda85" stroke="#95586c" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M-5 3h0m10 0h0M-2 6q2 3 4 0" fill="none" stroke="#71434e" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <path id="heart" d="M0 4c-9-5-5-11 0-7 5-4 9 2 0 7Z" fill="#ff9eae"/>
+    </defs>
+  </svg>
+
+  <main>
+    <a class="back" href="../">&larr; All games</a>
+    <div class="game-layout">
+      <header>
+        <p class="eyebrow"><span aria-hidden="true">&#10022;</span> The Starlight Arcade</p>
+        <h1>Get Sweetheart Out of Magic Claw</h1>
+        <p class="intro">Sweetheart the panda is stuck among stars and rainbows. Give her ten lifts with the magic claw to help her get home!</p>
+        <button id="story-button" class="story-button" type="button" aria-haspopup="dialog">
+          <svg viewBox="-36 -31 72 62" aria-hidden="true"><use href="#panda"/></svg>
+          <span><strong>Sweetheart the Panda</strong><small>Tap her picture for the story</small></span>
+          <span aria-hidden="true">&rsaquo;</span>
+        </button>
+        <p class="instructions">Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or the pink buttons to line up the claw ball. Press <kbd>&darr;</kbd> or <strong>Drop</strong> and keep steering. Grab Sweetheart, not the stars or rainbows!</p>
+      </header>
+
+      <section class="machine" aria-label="Magic claw machine">
+        <div class="marquee">
+          <span aria-hidden="true">&#10022;</span> Magic Claw <span aria-hidden="true">&#10022;</span>
+        </div>
+        <dl class="scoreboard">
+          <div><dt>Level</dt><dd id="level">1 / 10</dd></div>
+          <div><dt>Lifts Left</dt><dd id="left">10</dd></div>
+          <div id="clock"><dt>Time</dt><dd><span id="time">100</span><small> s</small></dd></div>
+        </dl>
+        <div class="window">
+          <svg id="cabinet" viewBox="0 0 360 360" role="img" aria-label="Claw ball above Sweetheart the panda, stars, and rainbows">
+            <rect width="360" height="360" fill="url(#sky)"/>
+            <path d="M0 248q12-20 41-15 17-28 49-13 23-22 60 7 21-5 42 13 22-23 52-14 24-27 59-4 36-8 57 21v117H0Z" fill="#d2a8eb" opacity=".22"/>
+            <path d="M0 268q60-28 120-6t119 1 121 3v94H0Z" fill="#f6bbdd" opacity=".17"/>
+            <path d="M9 335h342l9 25H0Z" fill="#a38cca"/>
+            <path d="M0 14h35L0 129Zm360 101v116l-33 86h-20Z" fill="#d4e5ff" opacity=".09"/>
+            <path d="M54 77v14m-7-7h14m235 67v14m-7-7h14M108 196v18m-9-9h18m123-94v10m-5-5h10" stroke="#bfd8fc" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+            <g fill="#d1dcfa" opacity=".55">
+              <circle cx="114" cy="119" r="2"/><circle cx="58" cy="218" r="3"/>
+              <circle cx="214" cy="181" r="2"/><circle cx="323" cy="76" r="3"/>
+              <circle cx="263" cy="220" r="3"/><circle cx="156" cy="153" r="2"/>
+            </g>
+            <g id="prizes"></g>
+            <path d="M11 20h338" stroke="#152447" stroke-width="12" stroke-linecap="round"/>
+            <path d="M13 17h334" stroke="#a9bdeb" stroke-width="3" stroke-linecap="round"/>
+            <line id="cord" x1="180" y1="20" x2="180" y2="45" stroke="#f8d78e" stroke-width="2.5"/>
+            <rect id="trolley" x="169" y="12" width="22" height="13" rx="5" fill="#f4ac6a"/>
+            <g id="claw" transform="translate(180 45)">
+              <path d="M-8 3q-12 9-5 19l4-6m17-13q12 9 5 19l-4-6" fill="none" stroke="#ffdda0" stroke-width="3" stroke-linecap="round"/>
+              <circle r="11" fill="url(#orb)" stroke="#ffebbc" stroke-width="1.5"/>
+              <path d="M-5-3q1-4 5-4" fill="none" stroke="#fff9dc" stroke-width="2" stroke-linecap="round"/>
+              <use id="carried" transform="translate(0 26) scale(.58)" visibility="hidden"/>
+            </g>
+          </svg>
+          <div id="round-panel" class="round-panel">
+            <p id="round-title">Ready, rescuer?</p>
+            <button id="round-button" type="button">Start Level 1</button>
+            <button id="exit-button" type="button" hidden><span aria-hidden="true">&rarr;</span> Head home</button>
+          </div>
+        </div>
+        <div class="controls" aria-label="Claw controls">
+          <button type="button" id="move-left" aria-label="Move left" disabled>&larr;</button>
+          <button type="button" id="drop" disabled>Drop <span aria-hidden="true">&darr;</span></button>
+          <button type="button" id="move-right" aria-label="Move right" disabled>&rarr;</button>
+        </div>
+        <p class="notice" id="notice" role="status">Lift Sweetheart once per level. You have 100 seconds for each lift.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="story" aria-labelledby="story-title">
+    <svg viewBox="0 0 260 155" aria-hidden="true">
+      <rect width="260" height="155" rx="16" fill="url(#sky)"/>
+      <path d="M25 35h0m196-4h0M68 27h0m105 4h0M45 71h0m177-12h0" stroke="#f6daf9" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="130" cy="131" rx="91" ry="10" fill="#42335f"/>
+      <use href="#star" transform="translate(51 104) scale(1.15)"/>
+      <use href="#rainbow" transform="translate(207 106) scale(1.12)"/>
+      <use href="#panda" transform="translate(130 79) scale(1.9)"/>
+      <g id="home-sparkles" visibility="hidden">
+        <use href="#heart" transform="translate(82 57) scale(1.8)"/>
+        <use href="#heart" transform="translate(179 51) scale(2)"/>
+      </g>
+    </svg>
+    <h2 id="story-title">Sweetheart's Story</h2>
+    <p id="story-text">Sweetheart followed a trail of twinkling stars into the Starlight Arcade. Now she's stuck inside the magic claw machine! Lift her through all ten levels, one at a time, so she can get back to her bamboo garden.</p>
+    <p id="ending" hidden>With one last lift, Sweetheart tumbles out of the machine. She waves goodbye to the stars and rainbows and heads home to her bamboo garden.</p>
+    <form method="dialog"><button id="story-close" type="submit">Back to the claw</button></form>
+  </dialog>
+</body>
+</html>
