@@ -1,12 +1,13 @@
 # Games
 
-Five browser games in one place. Choose a game from the [GitHub Pages menu](https://kendaleiv.github.io/games/).
+Six browser games in one place. Choose a game from the [GitHub Pages menu](https://kendaleiv.github.io/games/).
 
 - [Gobble Gobble Turkey](./gobble-gobble-turkey/) — Help a speedy pig jump over holes and beat the turkeys to the golden key.
 - [Grass Adventure](./grass-adventure/) — Explore a top-down pixel-art world inspired by a child's dictated adventure.
 - [Porcupine Spikey — Cave Adventure](./porcupine-spikey/) — Choose a character and platform through underground caves.
 - [Panda's Hideout](./pandas-hideout/) — Play as a panda, skunk, or pig in one introductory bamboo rainforest level with platforms and lasers.
 - [Get the Wooley Mammoth Out of Magic Claw](./get-the-wooley-mammoth-out-of-magic-claw/) — Use the arrow keys or touch controls to rescue one fuzzy baby per level in 100 seconds, then help the mammoth family leave the store.
+- [Get Sweetheart Out of Magic Claw](./get-sweetheart-out-of-magic-claw/) — Lift Sweetheart the panda past stars and rainbows across ten timed levels.
 
 Each folder preserves the original game's files, including its README, license, and any tests. The nested workflows are kept for reference; only the root workflows run here.
 
@@ -21,6 +22,7 @@ No build or package installation is required. To run the included tests with Nod
 node --test pandas-hideout/tests/game.test.cjs
 node --test porcupine-spikey/tests/game.test.cjs
 node --test get-the-wooley-mammoth-out-of-magic-claw/tests/game.test.mjs
+node --test get-sweetheart-out-of-magic-claw/tests/game.test.mjs
 ```
 
 Porcupine Spikey and Panda's Hideout have independent test suites and game-specific expectations. Only the browser-simulation harness in `test/platformer-harness.cjs` is shared infrastructure; neither suite loads or compares against the other game. Keep gameplay regression tests local to each game as they evolve.
@@ -44,4 +46,4 @@ Use the corresponding game/test path for another suite. Without `GAME_TEST_REPOR
 
 ## Publishing
 
-Set **Settings → Pages → Source** to **GitHub Actions**. The [CI workflow](./.github/workflows/ci.yml) runs on pull requests targeting `main` in one job that tests all five games and stages the static site into `_site/`. It has read-only repository permissions, no environment, no artifact uploads, and creates no deployment records. The [deployment workflow](./.github/workflows/deploy.yml) runs on pushes to `main` or manually from the Actions tab. Its single job also tests all five games and stages the site, then uploads the required Pages artifact and deploys using the `github-pages` environment. In both workflows, the remaining independent suites still run if another fails, but site preparation and deployment require all tests to pass. Tests, package metadata, and nested workflows are not part of the published site. The menu uses relative links so it works under `/games/`.
+Set **Settings → Pages → Source** to **GitHub Actions**. The [CI workflow](./.github/workflows/ci.yml) runs on pull requests targeting `main` in one job that tests all six games and stages the static site into `_site/`. It has read-only repository permissions, no environment, no artifact uploads, and creates no deployment records. The [deployment workflow](./.github/workflows/deploy.yml) runs on pushes to `main` or manually from the Actions tab. Its single job also tests all six games and stages the site, then uploads the required Pages artifact and deploys using the `github-pages` environment. In both workflows, the remaining independent suites still run if another fails, but site preparation and deployment require all tests to pass. Tests, package metadata, and nested workflows are not part of the published site. The menu uses relative links so it works under `/games/`.
