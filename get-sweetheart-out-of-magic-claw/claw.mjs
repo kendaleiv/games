@@ -3,12 +3,17 @@ export const TIME_LIMIT = 100;
 export const RAIL = { left: 24, right: 336, top: 45 };
 export const PRIZE_Y = 282;
 
-const PANDA_LANES = [1, 0, 3, 1, 4, 2, 0, 5, 2, 4];
+const TARGET_LANES = [1, 0, 3, 1, 4, 2, 0, 5, 2, 4];
+const CHARACTERS = {
+  panda: { kind: 'panda', name: 'Sweetheart', label: 'Sweetheart the Panda' },
+  bamboo: { kind: 'bamboo', name: 'Bamboo', label: 'Bamboo the Stalk' },
+};
 const DECOYS = ['star', 'rainbow'];
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 export class ClawGame {
-  constructor() {
+  constructor(target = 'panda') {
+    this.character = CHARACTERS[target];
     this.lifts = 0;
     this.resetRound('ready');
   }
@@ -26,19 +31,19 @@ export class ClawGame {
     this.rush = 0;
     this.prize = null;
     this.grabLane = -1;
-    this.notice = 'Line up over Sweetheart the panda.';
+    this.notice = `Line up over ${this.character.name}.`;
   }
 
   prizes() {
     const count = 3 + Math.floor(this.level / 2);
-    const pandaLane = PANDA_LANES[this.level - 1];
+    const targetLane = TARGET_LANES[this.level - 1];
     const spacing = Math.min(94, 278 / (count - 1));
     const sway = this.level <= 2 ? 0
       : (9 + this.level * 0.6) * Math.sin(this.elapsed * (0.7 + this.level * 0.24));
     return Array.from({ length: count }, (_, lane) => ({
       x: 180 + (lane - (count - 1) / 2) * spacing + sway,
-      kind: lane === pandaLane ? 'panda'
-        : DECOYS[(lane - Number(lane > pandaLane)) % DECOYS.length],
+      kind: lane === targetLane ? this.character.kind
+        : DECOYS[(lane - Number(lane > targetLane)) % DECOYS.length],
     }));
   }
 
@@ -61,7 +66,7 @@ export class ClawGame {
   leave() {
     if (this.phase !== 'won') return;
     this.phase = 'home';
-    this.notice = 'Sweetheart is free and headed home!';
+    this.notice = `${this.character.name} is free and headed home!`;
   }
 
   step(seconds, direction = 0) {
@@ -72,7 +77,7 @@ export class ClawGame {
     if (this.time < 1e-8) {
       this.time = 0;
       this.phase = 'timeout';
-      this.notice = 'Time ran out. Sweetheart keeps all her previous lifts!';
+      this.notice = `Time ran out. ${this.character.name} keeps all previous lifts!`;
       return;
     }
 
@@ -83,12 +88,12 @@ export class ClawGame {
       if (this.y === PRIZE_Y) {
         const prizes = this.prizes();
         const lane = prizes.findIndex(prize => Math.abs(prize.x - this.x) <=
-          (prize.kind === 'panda' ? 29 - this.level : 19));
+          (prize.kind === this.character.kind ? 29 - this.level : 19));
         this.grabLane = lane;
         this.prize = prizes[lane]?.kind ?? null;
         this.phase = 'raising';
-        if (this.prize === 'panda') {
-          this.notice = 'Got Sweetheart! Up she goes!';
+        if (this.prize === this.character.kind) {
+          this.notice = `Got ${this.character.name}! Up we go!`;
         } else if (this.prize) {
           this.rush = 4;
           this.notice = `Oops, a ${this.prize}! The clock runs twice as fast for a moment.`;
@@ -99,12 +104,12 @@ export class ClawGame {
     } else if (this.phase === 'raising') {
       this.y = Math.max(RAIL.top, this.y - 235 * seconds);
       if (this.y !== RAIL.top) return;
-      if (this.prize === 'panda') {
+      if (this.prize === this.character.kind) {
         this.lifts++;
         this.phase = this.lifts === TOTAL ? 'won' : 'between';
         this.notice = this.phase === 'won'
-          ? 'Sweetheart is out of the magic claw! Help her head home.'
-          : 'Sweetheart is one lift closer to getting out!';
+          ? `${this.character.name} is out of the magic claw! Time to head home.`
+          : `${this.character.name} is one lift closer to getting out!`;
       } else {
         this.phase = 'aiming';
       }
