@@ -52,6 +52,22 @@ button {
 button:not(:disabled, [aria-disabled="true"]):hover { filter: brightness(1.12); }
 :focus-visible { outline: 3px solid #aaf2d8; outline-offset: 3px; }
 button:disabled, button[aria-disabled="true"] { opacity: .6; cursor: default; }
+.character-picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem .75rem;
+  margin-bottom: .65rem;
+  font-weight: 800;
+}
+.character-picker select {
+  border: 1px solid #6876a1;
+  border-radius: .55rem;
+  padding: .35rem .55rem;
+  background: #252e50;
+  color: inherit;
+  font: inherit;
+}
 .story-button {
   width: 100%;
   display: flex;

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Steer a magic claw and rescue ten fuzzy baby mammoths before the clock runs out.">
+  <meta name="description" content="Choose Mama Mammoth, Piggy, Kitty, or Otter and rescue their little ones with the magic claw.">
   <title>Get the Wooley Mammoth Out of Magic Claw</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./game.mjs"></script>
@@ -40,6 +40,43 @@
         <circle cx="20.5" cy="-3.6" r=".6" fill="white" stroke="none"/>
         <ellipse cx="1" cy="3" rx="3.3" ry="1.8" fill="#f3a29a" stroke="none"/>
       </g>
+      <g id="piggy" stroke="#743b55" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-25 3q-10 2-10-4 0-5 5-3 4 3-2 5" fill="none"/>
+        <path d="M-23 13q-11-18 6-24Q-2-16 9-5l7 15-5 7v7q-4 4-10 1l-1-8-12 1-1 7q-5 3-10-1Z" fill="#ee91aa"/>
+        <path d="M-3-7q-5-8 0-17 8 1 11 8l9 1q3-8 10-7 4 8-1 14 6 6 4 14-2 11-17 11Q-8 16-8 5-9-2-3-7Z" fill="#ffb5c9"/>
+        <path d="m-2-19 6 5m21-4-4 5" fill="none" stroke="#d97498"/>
+        <ellipse cx="22" cy="5" rx="11" ry="7" fill="#ff92b1"/>
+        <ellipse cx="19" cy="5" rx="1.4" ry="2" fill="#743b55" stroke="none"/>
+        <ellipse cx="26" cy="5" rx="1.4" ry="2" fill="#743b55" stroke="none"/>
+        <circle cx="7" cy="-3" r="2" fill="#41273e" stroke="none"/>
+        <circle cx="22" cy="-5" r="1.6" fill="#41273e" stroke="none"/>
+        <path d="M1 7q3 5 7 3" fill="none"/>
+      </g>
+      <g id="kitty" stroke="#62465c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-25 4q-12-5-8-14 3-5 8 0-5 5 1 7" fill="none" stroke="#d58d62" stroke-width="4"/>
+        <path d="M-21 13q-7-12-2-22l-1-12 13 7q10-4 20 0l13-7-1 14q8 11 1 23l-5 3v8q-5 3-10-1v-8h-12v8q-5 4-10 0v-8Z" fill="#f3bd83"/>
+        <path d="m-20-15 9 5m31-5-9 5" fill="#eaa2ae" stroke="none"/>
+        <path d="M-8 3q4 5 8 0m-12-3h0m24 0h0" fill="none"/>
+        <path d="m-14 5-10-2m10 5-10 2m38-5 10-2M14 8l10 2" fill="none" stroke="#fff0d7" stroke-width="1.2"/>
+        <path d="M-18 2q2-3 5 0m24 0q3-3 5 0" fill="#ef97a6" stroke="none"/>
+        <circle cx="-10" cy="-3" r="2" fill="#334b45" stroke="none"/>
+        <circle cx="10" cy="-3" r="2" fill="#334b45" stroke="none"/>
+        <circle cx="-9.4" cy="-3.6" r=".7" fill="white" stroke="none"/>
+        <circle cx="10.6" cy="-3.6" r=".7" fill="white" stroke="none"/>
+      </g>
+      <g id="otter" stroke="#594037" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-20 8q-13 9-17 1 0-7 9-5 4 2 3 5" fill="none" stroke="#8b6049" stroke-width="6"/>
+        <path d="M-23 13q-8-15 1-24 9-9 20-5 16-2 22 10 5 12-4 23-8 8-24 7Z" fill="#a87856"/>
+        <path d="M-13-15q-6-8 1-12 8 1 9 8m12 0q3-8 11-7 6 6 0 12" fill="#96694f"/>
+        <ellipse cx="9" cy="5" rx="15" ry="10" fill="#efd5a8"/>
+        <ellipse cx="17" cy="-1" rx="10" ry="7" fill="#e9cda1"/>
+        <circle cx="-8" cy="-7" r="2" fill="#302b32" stroke="none"/>
+        <circle cx="10" cy="-7" r="2" fill="#302b32" stroke="none"/>
+        <circle cx="-7.4" cy="-7.6" r=".7" fill="white" stroke="none"/>
+        <circle cx="10.6" cy="-7.6" r=".7" fill="white" stroke="none"/>
+        <path d="M15 3q-2-3-4 0l2 2 2-2Zm-3 5q3 3 6 0" fill="#594037"/>
+        <path d="M-4 18v6q4 3 8 0v-7m8 1v6q4 3 8 0v-8" fill="#efd5a8"/>
+      </g>
       <g id="duck" stroke="#aa612a" stroke-width="1.5" stroke-linejoin="round">
         <path d="M-17 4q3 5 10 4-4-17 8-17 9 0 9 8l7 2-1 5-7 1q-2 13-14 12-12 0-12-15Z" fill="#ffcf60"/>
         <path d="m9 0 8 1 1 2-8 3Z" fill="#fe9066"/>
@@ -64,14 +101,22 @@
     <div class="game-layout">
       <header>
         <p class="eyebrow"><span aria-hidden="true">&#10022;</span> The Midnight Toy Shop</p>
-        <h1>Get the Wooley Mammoth Out of Magic Claw</h1>
-        <p class="intro">Ten fuzzy babies are stuck in a magic claw machine. Help Mama Mammoth get them out of the store!</p>
+        <h1 id="game-title">Get the Wooley Mammoth Out of Magic Claw</h1>
+        <p id="intro" class="intro">Ten fuzzy babies are stuck in a magic claw machine. Help Mama Mammoth get them out of the store!</p>
+        <label class="character-picker" for="character">Choose a character
+          <select id="character">
+            <option value="mammoth" selected>Mama Mammoth</option>
+            <option value="piggy">Piggy</option>
+            <option value="kitty">Kitty</option>
+            <option value="otter">Otter</option>
+          </select>
+        </label>
         <button id="story-button" class="story-button" type="button" aria-haspopup="dialog">
-          <svg viewBox="-41 -29 84 63" aria-hidden="true"><use href="#mammoth"/></svg>
-          <span><strong>Mama Mammoth</strong><small>Tap her picture for the story</small></span>
+          <svg viewBox="-41 -29 84 63" aria-hidden="true"><use id="portrait" href="#mammoth"/></svg>
+          <span><strong id="character-name">Mama Mammoth</strong><small>Tap her picture for the story</small></span>
           <span aria-hidden="true">&rsaquo;</span>
         </button>
-        <p class="instructions">Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or the pink buttons to line up the claw ball. Press <kbd>&darr;</kbd> or <strong>Drop</strong> and keep steering. Grab the baby, not the toys!</p>
+        <p class="instructions">Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or the pink buttons to line up the claw ball. Press <kbd>&darr;</kbd> or <strong>Drop</strong> and keep steering. Grab the <span id="target-name">baby mammoth</span>, not the toys!</p>
       </header>
 
       <section class="machine" aria-label="Magic claw machine">
@@ -80,7 +125,7 @@
         </div>
         <dl class="scoreboard">
           <div><dt>Level</dt><dd id="level">1 / 10</dd></div>
-          <div><dt>Babies Left</dt><dd id="left">10</dd></div>
+          <div><dt id="left-label">Babies Left</dt><dd id="left">10</dd></div>
           <div id="clock"><dt>Time</dt><dd><span id="time">100</span><small> s</small></dd></div>
         </dl>
         <div class="window">
@@ -130,8 +175,8 @@
       <path d="M0 35h260M0 73h260M28 0v112m205-112v112" stroke="#40527e" stroke-width="7"/>
       <path d="M26 112h208v43H26z" fill="#475984"/>
       <ellipse cx="122" cy="131" rx="83" ry="9" fill="#364368"/>
-      <use href="#mammoth" transform="translate(93 78) scale(1.9)"/>
-      <g id="reunion" visibility="hidden">
+      <use id="story-character" href="#mammoth" transform="translate(93 78) scale(1.9)"/>
+      <g id="mammoth-reunion" visibility="hidden">
         <use href="#mammoth" transform="translate(143 96) scale(-.61 .61)"/>
         <path d="M129 91q3 22 17 19 9-2 10-8" fill="none" stroke="#573027" stroke-width="8" stroke-linecap="round"/>
         <path d="M129 91q3 22 17 19 9-2 10-8" fill="none" stroke="#ab6849" stroke-width="5" stroke-linecap="round"/>
@@ -140,10 +185,37 @@
         <use href="#heart" transform="translate(153 66) scale(1.8)"/>
         <use href="#heart" transform="translate(179 76)"/>
       </g>
+      <g id="piggy-reunion" visibility="hidden">
+        <use href="#piggy" transform="translate(148 99) scale(-.61 .61)"/>
+        <use href="#piggy" transform="translate(197 119) scale(-.46 .46)"/>
+        <use href="#piggy" transform="translate(160 126) scale(.4)"/>
+        <use href="#heart" transform="translate(153 66) scale(1.8)"/>
+        <use href="#heart" transform="translate(179 76)"/>
+      </g>
+      <g id="kitty-reunion" visibility="hidden">
+        <use href="#kitty" transform="translate(143 96) scale(-.61 .61)"/>
+        <use href="#kitty" transform="translate(197 119) scale(-.46 .46)"/>
+        <use href="#kitty" transform="translate(160 126) scale(.4)"/>
+        <use href="#heart" transform="translate(153 66) scale(1.8)"/>
+        <use href="#heart" transform="translate(179 76)"/>
+      </g>
+      <g id="otter-reunion" visibility="hidden">
+        <use href="#otter" transform="translate(143 96) scale(-.61 .61)"/>
+        <use href="#otter" transform="translate(197 119) scale(-.46 .46)"/>
+        <use href="#otter" transform="translate(160 126) scale(.4)"/>
+        <use href="#heart" transform="translate(153 66) scale(1.8)"/>
+        <use href="#heart" transform="translate(179 76)"/>
+      </g>
     </svg>
     <h2 id="story-title">Mama Mammoth's Story</h2>
-    <p id="story-text">Mama Mammoth and her babies belong in the Arctic. But all ten babies are trapped in the toy store's magic claw machine! Help Mama bring them out one by one so the family can go home together.</p>
-    <p id="ending" hidden>Mama Mammoth scoops up the littlest baby with her trunk and cuddles it close to her smiling mouth. With all ten babies safe, she says, &ldquo;We're going back to the Arctic!&rdquo;</p>
+    <p id="mammoth-story">Mama Mammoth and her babies belong in the Arctic. But all ten babies are trapped in the toy store's magic claw machine! Help Mama bring them out one by one so the family can go home together.</p>
+    <p id="mammoth-ending" hidden>Mama Mammoth scoops up the littlest baby with her trunk and cuddles it close to her smiling mouth. With all ten babies safe, she says, &ldquo;We're going back to the Arctic!&rdquo;</p>
+    <p id="piggy-story" hidden>Piggy was taking her ten little piggies home when they heard a jingle from the toy shop. They trotted inside to peek, and the magic claw trapped them among the toys! Help Piggy lift them out one by one so they can get home to the farm.</p>
+    <p id="piggy-ending" hidden>Piggy gives the littlest piggy a nose-to-nose snuggle. Then all ten piggies follow her home to the farm, oinking a happy tune.</p>
+    <p id="kitty-story" hidden>Kitty's ten curious kittens followed a trail of twinkling lights into the toy shop. The magic claw scooped them up and tucked them among the toys! Help Kitty rescue each kitten so her family can curl up together at home.</p>
+    <p id="kitty-ending" hidden>Kitty gathers her ten kittens into a cozy cuddle. The whole family purrs all the way home together.</p>
+    <p id="otter-story" hidden>Otter's ten playful pups were exploring the riverbank when they spotted a sparkling toy shop. They slipped inside and got caught in the magic claw! Help Otter rescue every pup so the family can splash home together.</p>
+    <p id="otter-ending" hidden>Otter wraps her paws around her ten pups for a big family hug. Together, they scamper back to the river for a happy splash.</p>
     <form method="dialog"><button id="story-close" type="submit">Back to the claw</button></form>
   </dialog>
 </body>

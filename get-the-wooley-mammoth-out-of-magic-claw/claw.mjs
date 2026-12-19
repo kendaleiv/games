@@ -5,10 +5,33 @@ export const PRIZE_Y = 282;
 
 const BABY_LANES = [1, 0, 3, 1, 4, 2, 0, 5, 2, 4];
 const TOYS = ['duck', 'ball', 'star'];
+const CHARACTERS = {
+  mammoth: {
+    name: 'Mama Mammoth', title: 'Get the Wooley Mammoth Out of Magic Claw',
+    intro: 'Ten fuzzy babies are stuck in a magic claw machine. Help Mama Mammoth get them out of the store!',
+    target: 'baby mammoth', baby: 'baby', babies: 'babies', parent: 'Mom',
+  },
+  piggy: {
+    name: 'Piggy', title: 'Get the Piggies Out of Magic Claw',
+    intro: 'Ten little piggies are stuck in a magic claw machine. Help Piggy get them out of the store!',
+    target: 'piggy', baby: 'piggy', babies: 'piggies', parent: 'Piggy',
+  },
+  kitty: {
+    name: 'Kitty', title: 'Get the Kittens Out of Magic Claw',
+    intro: 'Ten curious kittens are stuck in a magic claw machine. Help Kitty bring them home!',
+    target: 'kitten', baby: 'kitten', babies: 'kittens', parent: 'Kitty',
+  },
+  otter: {
+    name: 'Otter', title: 'Get the Otter Pups Out of Magic Claw',
+    intro: 'Ten playful otter pups are stuck in a magic claw machine. Help Otter bring them home!',
+    target: 'otter pup', baby: 'otter pup', babies: 'otter pups', parent: 'Otter',
+  },
+};
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 export class ClawGame {
-  constructor() {
+  constructor(character = 'mammoth') {
+    this.character = CHARACTERS[character];
     this.rescued = 0;
     this.resetRound('ready');
   }
@@ -26,7 +49,7 @@ export class ClawGame {
     this.rush = 0;
     this.prize = null;
     this.grabLane = -1;
-    this.notice = 'Line up over the baby mammoth.';
+    this.notice = `Line up over the ${this.character.target}.`;
   }
 
   prizes() {
@@ -59,7 +82,7 @@ export class ClawGame {
   leave() {
     if (this.phase !== 'won') return;
     this.phase = 'home';
-    this.notice = 'Mama Mammoth and her babies are together again.';
+    this.notice = `${this.character.name} and her ${this.character.babies} are together again.`;
   }
 
   step(seconds, direction = 0) {
@@ -70,7 +93,7 @@ export class ClawGame {
     if (this.time < 1e-8) {
       this.time = 0;
       this.phase = 'timeout';
-      this.notice = 'Time ran out. Your rescued babies are still safe!';
+      this.notice = `Time ran out. Your rescued ${this.character.babies} are still safe!`;
       return;
     }
 
@@ -86,7 +109,8 @@ export class ClawGame {
         this.prize = prizes[lane]?.kind ?? null;
         this.phase = 'raising';
         if (this.prize === 'baby') {
-          this.notice = 'Got a baby! Lift it out to reunite it with Mom.';
+          const { baby, parent } = this.character;
+          this.notice = `Got a ${baby}! Lift it out to reunite it with ${parent}.`;
         } else if (this.prize) {
           this.rush = 4;
           this.notice = 'Oops, a toy! The clock runs twice as fast for a moment.';
@@ -101,8 +125,8 @@ export class ClawGame {
         this.rescued++;
         this.phase = this.rescued === TOTAL ? 'won' : 'between';
         this.notice = this.phase === 'won'
-          ? 'All ten babies are safe! Press the black arrow to leave the store.'
-          : 'One more baby back with Mom!';
+          ? `All ten ${this.character.babies} are safe! Press the black arrow to leave the store.`
+          : `One more ${this.character.baby} back with ${this.character.parent}!`;
       } else {
         this.phase = 'aiming';
       }

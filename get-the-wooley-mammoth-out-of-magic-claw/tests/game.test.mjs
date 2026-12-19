@@ -71,6 +71,40 @@ test('can steer a falling ball against either wall and retry after a miss', () =
   assert.equal(game.rescued, 1);
 });
 
+test('Piggy rescues ten piggies and takes them home to the farm', () => {
+  const game = new ClawGame('piggy');
+  for (let level = 1; level <= 10; level++) {
+    game.start();
+    assert.equal(game.notice, 'Line up over the piggy.');
+    finishDrop(game);
+    assert.equal(game.rescued, level);
+  }
+  assert.equal(game.phase, 'won');
+  assert.match(game.notice, /All ten piggies are safe/);
+  game.leave();
+  assert.equal(game.phase, 'home');
+  assert.equal(game.notice, 'Piggy and her piggies are together again.');
+});
+
+test('Kitty and Otter each rescue ten of their own babies', () => {
+  for (const [character, baby, babies, parent] of [
+    ['kitty', 'kitten', 'kittens', 'Kitty'],
+    ['otter', 'otter pup', 'otter pups', 'Otter'],
+  ]) {
+    const game = new ClawGame(character);
+    for (let level = 1; level <= 10; level++) {
+      game.start();
+      assert.equal(game.notice, `Line up over the ${baby}.`);
+      finishDrop(game);
+      assert.equal(game.rescued, level);
+    }
+    assert.equal(game.phase, 'won');
+    assert.match(game.notice, new RegExp(`All ten ${babies} are safe`));
+    game.leave();
+    assert.equal(game.notice, `${parent} and her ${babies} are together again.`);
+  }
+});
+
 test('a wrong toy briefly doubles the countdown without rescuing a baby', () => {
   const game = new ClawGame();
   game.start();

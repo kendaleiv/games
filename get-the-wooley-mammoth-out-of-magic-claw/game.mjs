@@ -9,11 +9,13 @@ const dropButton = byId('drop');
 const leftButton = byId('move-left');
 const rightButton = byId('move-right');
 const prizeGroup = byId('prizes');
+const picker = byId('character');
 const keys = new Set();
 const pointers = new Map();
 const arrowDirections = { ArrowLeft: -1, ArrowRight: 1 };
-const glyph = kind => kind === 'baby' ? '#mammoth' : `#${kind}`;
-let game = new ClawGame();
+const glyph = kind => kind === 'baby' ? `#${picker.value}` : `#${kind}`;
+const games = Object.fromEntries([...picker.options].map(({ value }) => [value, new ClawGame(value)]));
+let game = games[picker.value];
 let previousPhase;
 let previousLevel;
 let previousFrame;
@@ -52,7 +54,7 @@ function render() {
   if (phase === previousPhase) return;
   byId('left').textContent = TOTAL - rescued;
   byId('notice').textContent = phase === 'ready'
-    ? 'One baby per level. You have 100 seconds to rescue it.'
+    ? `One ${game.character.baby} per level. You have 100 seconds to rescue it.`
     : game.notice;
   const carried = byId('carried');
   carried.setAttribute('visibility', phase === 'raising' && prize ? 'visible' : 'hidden');
@@ -68,9 +70,9 @@ function render() {
   if (!active) {
     const [title, button] = {
       ready: ['Ready, rescuer?', 'Start Level 1'],
-      between: ['Baby rescued!', `Start Level ${level}`],
+      between: [`${capitalize(game.character.baby)} rescued!`, `Start Level ${level}`],
       timeout: ["Time's up!", `Retry Level ${level}`],
-      won: ['All ten babies are safe!', ''],
+      won: [`All ten ${game.character.babies} are safe!`, ''],
       home: ['Together again!', 'Play again'],
     }[phase];
     byId('round-title').textContent = title;
@@ -81,6 +83,10 @@ function render() {
   previousPhase = phase;
 }
 
+function capitalize(text) {
+  return text[0].toUpperCase() + text.slice(1);
+}
+
 function clearInput() {
   keys.clear();
   pointers.clear();
@@ -88,21 +94,41 @@ function clearInput() {
 
 function openStory() {
   const ending = game.phase === 'home';
-  byId('story-title').textContent = ending ? 'Together Again' : "Mama Mammoth's Story";
-  byId('story-text').hidden = ending;
-  byId('ending').hidden = !ending;
-  byId('reunion').setAttribute('visibility', ending ? 'visible' : 'hidden');
+  byId('story-title').textContent = ending ? 'Together Again' : `${game.character.name}'s Story`;
+  byId('story-character').setAttribute('href', glyph('baby'));
+  for (const character of Object.keys(games)) {
+    const selected = character === picker.value;
+    byId(`${character}-story`).hidden = !selected || ending;
+    byId(`${character}-ending`).hidden = !selected || !ending;
+    byId(`${character}-reunion`).setAttribute('visibility', selected && ending ? 'visible' : 'hidden');
+  }
   byId('story-close').textContent = ending ? 'Close story' : 'Back to the claw';
   clearInput();
   story.showModal();
 }
 
+function selectCharacter() {
+  game = games[picker.value];
+  const { name, title, intro, target, babies } = game.character;
+  document.title = byId('game-title').textContent = title;
+  byId('intro').textContent = intro;
+  byId('character-name').textContent = name;
+  byId('portrait').setAttribute('href', glyph('baby'));
+  byId('target-name').textContent = target;
+  byId('left-label').textContent = `${capitalize(babies)} Left`;
+  byId('cabinet').setAttribute('aria-label', `Claw ball above a row of toys and one ${target}`);
+  clearInput();
+  previousFrame = previousLevel = previousPhase = undefined;
+  render();
+}
+
+picker.addEventListener('change', selectCharacter);
 byId('story-button').addEventListener('click', openStory);
 story.addEventListener('close', () => {
   if (game.phase === 'home' && document.activeElement === document.body) roundButton.focus();
 });
 roundButton.addEventListener('click', () => {
-  if (game.phase === 'home') game = new ClawGame();
+  if (game.phase === 'home') game = games[picker.value] = new ClawGame(picker.value);
   game.start();
   render();
   dropButton.focus();
@@ -134,7 +160,7 @@ for (const [button, direction] of [[leftButton, -1], [rightButton, 1]]) {
 }
 
 window.addEventListener('keydown', event => {
-  if (event.altKey || event.ctrlKey || event.metaKey || story.open || !panel.hidden) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.target === picker || story.open || !panel.hidden) return;
   if (event.key === 'ArrowDown') {
     event.preventDefault();
     if (!event.repeat) game.drop();
@@ -162,5 +188,5 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-render();
+selectCharacter();
 requestAnimationFrame(frame);
