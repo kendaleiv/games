@@ -53,6 +53,26 @@ test('one lift of Sweetheart per level leads to the exit after ten lifts', () =>
   assert.equal(game.phase, 'home');
 });
 
+test('Bamboo stays the rescue target through a retry and all ten lifts', () => {
+  const game = new ClawGame('bamboo');
+  game.start();
+  game.step(100);
+  assert.equal(game.phase, 'timeout');
+  assert.match(game.notice, /Bamboo/);
+
+  for (let level = 1; level <= 10; level++) {
+    game.start();
+    assert.deepEqual(new Set(game.prizes().map(({ kind }) => kind)), new Set(['bamboo', 'star', 'rainbow']));
+    finishDrop(game, 'bamboo');
+    assert.equal(game.lifts, level);
+  }
+
+  assert.equal(game.phase, 'won');
+  game.leave();
+  assert.equal(game.phase, 'home');
+  assert.match(game.notice, /Bamboo/);
+});
+
 test('can steer a falling ball against either wall and retry after a miss', () => {
   const game = new ClawGame();
   game.start();

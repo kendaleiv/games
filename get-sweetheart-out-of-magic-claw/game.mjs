@@ -3,6 +3,8 @@ import { ClawGame, TIME_LIMIT, TOTAL } from './claw.mjs';
 const byId = id => document.getElementById(id);
 const story = byId('story');
 const panel = byId('round-panel');
+const characterChoice = byId('character-choice');
+const selectedCharacter = () => characterChoice.querySelector(':checked').value;
 const roundButton = byId('round-button');
 const exitButton = byId('exit-button');
 const dropButton = byId('drop');
@@ -12,14 +14,17 @@ const prizeGroup = byId('prizes');
 const keys = new Set();
 const pointers = new Map();
 const arrowDirections = { ArrowLeft: -1, ArrowRight: 1 };
-let game = new ClawGame();
+let game = new ClawGame(selectedCharacter());
 let previousPhase;
 let previousLevel;
+let previousCharacter;
 let previousFrame;
 let prizeNodes = [];
 
 function render() {
-  const { phase, level, lifts, x, y, prize, grabLane } = game;
+  const { phase, level, lifts, x, y, prize, grabLane, character } = game;
+  const { kind: target, name, label } = character;
+  const characterChanged = previousCharacter !== character;
   const active = ['aiming', 'dropping', 'raising'].includes(phase);
   const canSteer = phase === 'aiming' || phase === 'dropping';
   const seconds = Math.ceil(game.time);
@@ -32,7 +37,14 @@ function render() {
   byId('trolley').setAttribute('x', x - 11);
 
   const prizes = game.prizes();
-  if (previousLevel !== level) {
+  if (characterChanged) {
+    byId('portrait').setAttribute('href', `#${target}`);
+    byId('story-character').setAttribute('href', `#${target}`);
+    byId('character-label').textContent = label;
+    byId('cabinet').setAttribute('aria-label', `Claw ball above ${label}, rainbow stars, and rainbows`);
+    previousCharacter = character;
+  }
+  if (previousLevel !== level || characterChanged) {
     prizeNodes = prizes.map(({ kind }) => {
       const node = document.createElementNS('http://www.w3.org/2000/svg', 'use');
       node.setAttribute('href', `#${kind}`);
@@ -44,14 +56,14 @@ function render() {
   }
   const showPrizes = active || phase === 'ready' || phase === 'timeout';
   prizeNodes.forEach((node, lane) => {
-    node.setAttribute('transform', `translate(${prizes[lane].x} 309) scale(${prizes[lane].kind === 'panda' ? 0.8 : 0.87})`);
+    node.setAttribute('transform', `translate(${prizes[lane].x} 309) scale(${prizes[lane].kind === target ? 0.8 : 0.87})`);
     node.setAttribute('visibility', showPrizes && !(phase === 'raising' && lane === grabLane) ? 'visible' : 'hidden');
   });
 
-  if (phase === previousPhase) return;
+  if (phase === previousPhase && !characterChanged) return;
   byId('left').textContent = TOTAL - lifts;
   byId('notice').textContent = phase === 'ready'
-    ? `Lift Sweetheart once per level. You have ${TIME_LIMIT} seconds for each lift.`
+    ? `Lift ${name} once per level. You have ${TIME_LIMIT} seconds for each lift.`
     : game.notice;
   const carried = byId('carried');
   carried.setAttribute('visibility', phase === 'raising' && prize ? 'visible' : 'hidden');
@@ -62,19 +74,22 @@ function render() {
   dropButton.disabled = !active;
   dropButton.setAttribute('aria-disabled', phase !== 'aiming');
   panel.hidden = active;
+  characterChoice.hidden = phase !== 'ready';
   roundButton.hidden = phase === 'won';
   exitButton.hidden = phase !== 'won';
   if (!active) {
     const [title, button] = {
       ready: ['Ready, rescuer?', 'Start Level 1'],
-      between: ['Sweetheart is one lift higher!', `Start Level ${level}`],
+      between: [`${name} is one lift higher!`, `Start Level ${level}`],
       timeout: ["Time's up!", `Retry Level ${level}`],
-      won: ['Sweetheart is free!', ''],
+      won: [`${name} is free!`, ''],
       home: ['Home sweet home!', 'Play again'],
     }[phase];
     byId('round-title').textContent = title;
     roundButton.textContent = button;
-    if (previousPhase && phase !== 'home') (phase === 'won' ? exitButton : roundButton).focus();
+    if (previousPhase && phase !== previousPhase && phase !== 'home') {
+      (phase === 'won' ? exitButton : roundButton).focus();
+    }
     clearInput();
   }
   previousPhase = phase;
@@ -87,9 +102,12 @@ function clearInput() {
 
 function openStory() {
   const ending = game.phase === 'home';
-  byId('story-title').textContent = ending ? 'Home Sweet Home' : "Sweetheart's Story";
-  byId('story-text').hidden = ending;
-  byId('ending').hidden = !ending;
+  const { name } = game.character;
+  byId('story-title').textContent = ending ? 'Home Sweet Home' : `${name}'s Story`;
+  const storyText = byId('story-text');
+  storyText.textContent = ending
+    ? `With one last lift, ${name} tumbles out of the machine, waves goodbye to the stars and rainbows, and heads home to the bamboo garden.`
+    : `${name} followed a trail of twinkling stars into the Starlight Arcade and got stuck in the magic claw machine! Give ${name} ten lifts to get back to the bamboo garden.`;
   byId('home-sparkles').setAttribute('visibility', ending ? 'visible' : 'hidden');
   byId('story-close').textContent = ending ? 'Close story' : 'Back to the claw';
   clearInput();
@@ -97,11 +115,20 @@ function openStory() {
 }
 
 byId('story-button').addEventListener('click', openStory);
+characterChoice.addEventListener('change', () => {
+  game = new ClawGame(selectedCharacter());
+  render();
+});
 story.addEventListener('close', () => {
   if (game.phase === 'home' && document.activeElement === document.body) roundButton.focus();
 });
 roundButton.addEventListener('click', () => {
-  if (game.phase === 'home') game = new ClawGame();
+  if (game.phase === 'home') {
+    game = new ClawGame(selectedCharacter());
+    render();
+    characterChoice.querySelector(':checked').focus();
+    return;
+  }
   game.start();
   render();
   dropButton.focus();

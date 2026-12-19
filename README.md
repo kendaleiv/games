@@ -7,7 +7,7 @@ Six browser games in one place. Choose a game from the [GitHub Pages menu](https
 - [Porcupine Spikey — Cave Adventure](./porcupine-spikey/) — Choose a character and platform through underground caves.
 - [Panda's Hideout](./pandas-hideout/) — Play as a panda, skunk, or pig in one introductory bamboo rainforest level with platforms and lasers.
 - [Get the Wooley Mammoth Out of Magic Claw](./get-the-wooley-mammoth-out-of-magic-claw/) — Choose Mama Mammoth, Piggy, Kitty, or Otter for a different story and rescue target. Use the arrow keys or touch controls to rescue one little one per level in 100 seconds, then help the family leave the store.
-- [Get Sweetheart Out of Magic Claw](./get-sweetheart-out-of-magic-claw/) — Lift Sweetheart the panda past stars and rainbows across ten timed levels.
+- [Get Sweetheart Out of Magic Claw](./get-sweetheart-out-of-magic-claw/) — Rescue Sweetheart the panda or Bamboo the stalk past rainbow stars and rainbows across ten timed levels.
 
 Each folder preserves the original game's files, including its README, license, and any tests. The nested workflows are kept for reference; only the root workflows run here.
 

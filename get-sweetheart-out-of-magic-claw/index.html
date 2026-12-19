@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Steer a magic claw past stars and rainbows to help Sweetheart the panda escape.">
+  <meta name="description" content="Help Sweetheart the panda or Bamboo the stalk escape the magic claw past rainbow stars and rainbows.">
   <title>Get Sweetheart Out of Magic Claw</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./game.mjs"></script>
@@ -19,6 +19,14 @@
         <stop stop-color="#fff5c3"/>
         <stop offset=".45" stop-color="#ffcd69"/>
         <stop offset="1" stop-color="#ef9361"/>
+      </linearGradient>
+      <linearGradient id="star-colors" x2="1" y2="1">
+        <stop stop-color="#ff85a8"/>
+        <stop offset=".2" stop-color="#ffb479"/>
+        <stop offset=".4" stop-color="#ffe88c"/>
+        <stop offset=".6" stop-color="#a9edd5"/>
+        <stop offset=".8" stop-color="#9bd5ff"/>
+        <stop offset="1" stop-color="#c5a1ff"/>
       </linearGradient>
       <g id="panda">
         <ellipse cy="12" rx="16" ry="14" fill="#30263f"/>
@@ -39,6 +47,15 @@
         <ellipse cx="13" cy="3" rx="3" ry="1.7" fill="#f3a6bc"/>
         <use href="#heart" transform="translate(0 16)"/>
       </g>
+      <g id="bamboo">
+        <path d="M-6 23C-16 7-25 16-24 19c4 7 11 8 18 4Zm12 0C16 7 25 16 24 19c-4 7-11 8-18 4Z" fill="#489c66" stroke="#286653" stroke-width="1.5"/>
+        <rect x="-11" y="-24" width="22" height="49" rx="7" fill="#9be17d" stroke="#286653" stroke-width="2"/>
+        <path d="M-10-12h20m-20 27h20M-6-21v5m0 34v3" fill="none" stroke="#489c66" stroke-width="2" stroke-linecap="round"/>
+        <path d="M5-21C7-30 17-28 22-24c-4 7-12 8-17 3Z" fill="#62bf7e" stroke="#286653" stroke-width="1.5"/>
+        <path d="M-4-4h0m8 0h0M-3 1q3 4 6 0" fill="none" stroke="#30263f" stroke-width="1.7" stroke-linecap="round"/>
+        <ellipse cx="-7" cy="1" rx="2" ry="1.4" fill="#f3a6bc"/>
+        <ellipse cx="7" cy="1" rx="2" ry="1.4" fill="#f3a6bc"/>
+      </g>
       <g id="rainbow" fill="none" stroke-width="3.5">
         <path d="M-20 11a20 20 0 0 1 40 0" stroke="#ff9bb9"/>
         <path d="M-16.5 11a16.5 16.5 0 0 1 33 0" stroke="#ffdc8a"/>
@@ -48,7 +65,7 @@
         <path d="M23 13q0-5-4-5-1-6-5-5-5 0-5 5-5 0-5 5 0 4 5 4h9q5 0 5-4Z" fill="#fff4fa"/>
       </g>
       <g id="star">
-        <path d="m0-14 5 10 12 2-9 8 2 12L0 12l-10 6 2-12-9-8 12-2Z" fill="#ffda85" stroke="#95586c" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="m0-14 5 10 12 2-9 8 2 12L0 12l-10 6 2-12-9-8 12-2Z" fill="url(#star-colors)" stroke="#95586c" stroke-width="1.5" stroke-linejoin="round"/>
         <path d="M-5 3h0m10 0h0M-2 6q2 3 4 0" fill="none" stroke="#71434e" stroke-width="1.6" stroke-linecap="round"/>
       </g>
       <path id="heart" d="M0 4c-9-5-5-11 0-7 5-4 9 2 0 7Z" fill="#ff9eae"/>
@@ -61,13 +78,13 @@
       <header>
         <p class="eyebrow"><span aria-hidden="true">&#10022;</span> The Starlight Arcade</p>
         <h1>Get Sweetheart Out of Magic Claw</h1>
-        <p class="intro">Sweetheart the panda is stuck among stars and rainbows. Give her ten lifts with the magic claw to help her get home!</p>
+        <p class="intro">Choose Sweetheart the panda or Bamboo the stalk. Give your character ten lifts with the magic claw to help them get home!</p>
         <button id="story-button" class="story-button" type="button" aria-haspopup="dialog">
-          <svg viewBox="-36 -31 72 62" aria-hidden="true"><use href="#panda"/></svg>
-          <span><strong>Sweetheart the Panda</strong><small>Tap her picture for the story</small></span>
+          <svg viewBox="-36 -31 72 62" aria-hidden="true"><use id="portrait" href="#panda"/></svg>
+          <span><strong id="character-label">Sweetheart the Panda</strong><small>Tap the picture for the story</small></span>
           <span aria-hidden="true">&rsaquo;</span>
         </button>
-        <p class="instructions">Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or the pink buttons to line up the claw ball. Press <kbd>&darr;</kbd> or <strong>Drop</strong> and keep steering. Grab Sweetheart, not the stars or rainbows!</p>
+        <p class="instructions">Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or the pink buttons to line up the claw ball. Press <kbd>&darr;</kbd> or <strong>Drop</strong> and keep steering. Grab your character, not the rainbow stars or rainbows!</p>
       </header>
 
       <section class="machine" aria-label="Magic claw machine">
@@ -106,6 +123,11 @@
           </svg>
           <div id="round-panel" class="round-panel">
             <p id="round-title">Ready, rescuer?</p>
+            <fieldset id="character-choice">
+              <legend>Choose a character</legend>
+              <label><input type="radio" name="character" value="panda" checked> Sweetheart</label>
+              <label><input type="radio" name="character" value="bamboo"> Bamboo</label>
+            </fieldset>
             <button id="round-button" type="button">Start Level 1</button>
             <button id="exit-button" type="button" hidden><span aria-hidden="true">&rarr;</span> Head home</button>
           </div>
@@ -127,15 +149,14 @@
       <ellipse cx="130" cy="131" rx="91" ry="10" fill="#42335f"/>
       <use href="#star" transform="translate(51 104) scale(1.15)"/>
       <use href="#rainbow" transform="translate(207 106) scale(1.12)"/>
-      <use href="#panda" transform="translate(130 79) scale(1.9)"/>
+      <use id="story-character" href="#panda" transform="translate(130 79) scale(1.9)"/>
       <g id="home-sparkles" visibility="hidden">
         <use href="#heart" transform="translate(82 57) scale(1.8)"/>
         <use href="#heart" transform="translate(179 51) scale(2)"/>
       </g>
     </svg>
     <h2 id="story-title">Sweetheart's Story</h2>
-    <p id="story-text">Sweetheart followed a trail of twinkling stars into the Starlight Arcade. Now she's stuck inside the magic claw machine! Lift her through all ten levels, one at a time, so she can get back to her bamboo garden.</p>
-    <p id="ending" hidden>With one last lift, Sweetheart tumbles out of the machine. She waves goodbye to the stars and rainbows and heads home to her bamboo garden.</p>
+    <p id="story-text"></p>
     <form method="dialog"><button id="story-close" type="submit">Back to the claw</button></form>
   </dialog>
 </body>

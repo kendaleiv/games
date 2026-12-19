@@ -114,6 +114,15 @@ dd { margin: 0; font-size: 1.1rem; font-weight: 800; font-variant-numeric: tabul
   box-shadow: 0 .4rem 1rem #10162985;
 }
 .round-panel p { margin: 0 0 .55rem; font-weight: 800; }
+#character-choice {
+  margin: 0 0 .65rem;
+  padding: .2rem .25rem .4rem;
+  border: 1px solid #8268a3;
+  border-radius: .55rem;
+  font-size: .88rem;
+}
+#character-choice label { display: inline-block; padding: .2rem; cursor: pointer; }
+#character-choice input { margin: 0; accent-color: var(--pink); }
 #exit-button { background: #111; color: #fff; border-color: #cbd4f0; }
 .controls { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: .55rem; margin-top: .6rem; }
 .controls button { min-height: 2.8rem; font-size: 1.2rem; user-select: none; }
