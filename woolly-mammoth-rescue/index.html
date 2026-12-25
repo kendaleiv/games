@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play as Mama Woolly Mammoth and rescue three babies from Will the dragon.">
+  <title>Woolly Mammoth Rescue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <a class="back" href="../">← All games</a>
+    <div class="stage">
+      <canvas id="screen" width="960" height="540" aria-label="Woolly Mammoth Rescue game"></canvas>
+      <section id="overlay" class="overlay">
+        <h1>Woolly Mammoth Rescue</h1>
+        <p id="overlay-text">Will the dragon locked Mama Mammoth's three babies in cages at the Dragon Tree! Find the magic gem for laser eyes, push the <span class="g">green</span>, <span class="p">purple</span>, and <span class="r">rainbow</span> switches to open the walls, then jump on Will's head 3 times.</p>
+        <button id="start" type="button">Start</button>
+        <p class="keys">← → move · Space / ↑ jump · X laser eyes</p>
+      </section>
+    </div>
+    <div class="touch" aria-label="Touch controls">
+      <button type="button" data-key="left" aria-label="Move left">◀</button>
+      <button type="button" data-key="right" aria-label="Move right">▶</button>
+      <button type="button" data-key="laser" aria-label="Laser eyes">👀</button>
+      <button type="button" data-key="jump" aria-label="Jump">⤒</button>
+    </div>
+  </main>
+  <script type="module" src="game.mjs"></script>
+</body>
+</html>

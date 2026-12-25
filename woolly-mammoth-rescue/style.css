@@ -1,0 +1,75 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: #1b1430;
+  color: #fff8ec;
+  font: 1rem/1.4 system-ui, sans-serif;
+  touch-action: manipulation;
+  user-select: none;
+}
+main { width: min(100%, 960px); margin: auto; padding: 0.5rem; }
+.back { color: #ffd98a; display: inline-block; margin-bottom: 0.4rem; }
+.stage { position: relative; aspect-ratio: 16 / 9; }
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.75rem;
+  background: #2b2147;
+  image-rendering: auto;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 2rem;
+  text-align: center;
+  border-radius: 0.75rem;
+  background: rgba(20, 12, 40, 0.78);
+}
+.overlay[hidden] { display: none; }
+.overlay h1 { margin: 0; font-size: clamp(1.6rem, 6vw, 3.2rem); color: #ffd98a; text-shadow: 0 3px 0 #6b3d1e; }
+.overlay p { margin: 0; max-width: 40rem; font-size: clamp(0.8rem, 2.2vw, 1.1rem); }
+.overlay .keys { opacity: 0.8; font-size: 0.85rem; }
+.g { color: #6ee37a; font-weight: 700; }
+.p { color: #c58cff; font-weight: 700; }
+.r { font-weight: 700; background: linear-gradient(90deg, #ff5d5d, #ffb84d, #fff35c, #6ee37a, #5db8ff, #c58cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 999px;
+}
+#start {
+  padding: 0.6rem 2.2rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  background: #ffd98a;
+  color: #3b2210;
+  box-shadow: 0 4px 0 #a2702c;
+}
+#start:focus-visible, .touch button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.touch {
+  display: none;
+  grid-template-columns: 1fr 1fr 2fr 1fr 1fr;
+  grid-template-areas: "left right . laser jump";
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+.touch button {
+  height: 4rem;
+  font-size: 1.8rem;
+  background: #3e3166;
+  color: #fff;
+  touch-action: none;
+}
+.touch button.down { background: #6c58b3; }
+[data-key="left"] { grid-area: left; }
+[data-key="right"] { grid-area: right; }
+[data-key="laser"] { grid-area: laser; }
+[data-key="jump"] { grid-area: jump; }
+@media (pointer: coarse) { .touch { display: grid; } }
