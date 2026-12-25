@@ -1,7 +1,8 @@
 # Games
 
-Six browser games in one place. Choose a game from the [GitHub Pages menu](https://kendaleiv.github.io/games/).
+Seven browser games in one place. Choose a game from the [GitHub Pages menu](https://kendaleiv.github.io/games/).
 
+- [Carrot Stung by a Bee](./carrot-stung-by-a-bee/) — Wake in bed with the Queen, explore the woods, and hold at a triangle stage.
 - [Gobble Gobble Turkey](./gobble-gobble-turkey/) — Help a speedy pig jump over holes and beat the turkeys to the golden key.
 - [Grass Adventure](./grass-adventure/) — Explore a top-down pixel-art world inspired by a child's dictated adventure.
 - [Porcupine Spikey — Cave Adventure](./porcupine-spikey/) — Choose a character and platform through underground caves.
@@ -23,6 +24,7 @@ node --test pandas-hideout/tests/game.test.cjs
 node --test porcupine-spikey/tests/game.test.cjs
 node --test get-the-wooley-mammoth-out-of-magic-claw/tests/game.test.mjs
 node --test get-sweetheart-out-of-magic-claw/tests/game.test.mjs
+node --test carrot-stung-by-a-bee/tests/game.test.mjs
 ```
 
 Porcupine Spikey and Panda's Hideout have independent test suites and game-specific expectations. Only the browser-simulation harness in `test/platformer-harness.cjs` is shared infrastructure; neither suite loads or compares against the other game. Keep gameplay regression tests local to each game as they evolve.

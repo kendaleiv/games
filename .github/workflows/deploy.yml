@@ -63,6 +63,11 @@ jobs:
         working-directory: get-sweetheart-out-of-magic-claw
         run: node --test tests/game.test.mjs
 
+      - name: Test Carrot Stung by a Bee
+        if: ${{ !cancelled() }}
+        working-directory: carrot-stung-by-a-bee
+        run: node --test tests/game.test.mjs
+
       - name: Prepare static site
         run: |
           install -Dm644 index.html _site/index.html
@@ -72,6 +77,7 @@ jobs:
           install -Dm644 -t _site/grass-adventure grass-adventure/{index.html,engine.js,game.js,style.css,LICENSE}
           install -Dm644 -t _site/get-the-wooley-mammoth-out-of-magic-claw get-the-wooley-mammoth-out-of-magic-claw/{index.html,style.css,claw.mjs,game.mjs}
           install -Dm644 -t _site/get-sweetheart-out-of-magic-claw get-sweetheart-out-of-magic-claw/{index.html,style.css,claw.mjs,game.mjs}
+          install -Dm644 -t _site/carrot-stung-by-a-bee carrot-stung-by-a-bee/{index.html,style.css,game.mjs,ui.mjs}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
