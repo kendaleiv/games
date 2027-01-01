@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Steer your kart down a 3D rainbow road and dodge the bamboo.">
+  <title>Panda's Race Road</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../">&larr; All games</a>
+      <h1>Panda's Race Road</h1>
+      <p>Rainbow track</p>
+    </header>
+    <section class="game" aria-label="Rainbow track">
+      <canvas id="road" aria-label="3D rainbow road with bamboo obstacles"></canvas>
+      <div class="hud" id="hud" hidden>
+        <span id="driver"></span>
+        <span id="progress"></span>
+      </div>
+      <div id="stick" class="stick" aria-label="Touch steering: drag left or right" hidden>
+        <span aria-hidden="true">&lsaquo;</span>
+        <span class="knob" aria-hidden="true"></span>
+        <span aria-hidden="true">&rsaquo;</span>
+      </div>
+      <div id="overlay" class="overlay">
+        <form id="setup">
+          <fieldset>
+            <legend>Pick your racer</legend>
+            <div class="racers" id="racers"></div>
+          </fieldset>
+          <button type="submit">Start race</button>
+        </form>
+        <div id="results" hidden>
+          <h2 id="outcome" role="status"></h2>
+          <button id="again" type="button">Choose racer</button>
+        </div>
+      </div>
+    </section>
+    <p class="hint">Your kart goes automatically. Drag the stick or use &larr; &rarr; to dodge bamboo and beat the bunny!</p>
+  </main>
+</body>
+</html>

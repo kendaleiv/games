@@ -1,7 +1,9 @@
 # Games
 
-Nine browser games in one place. Choose a game from the [GitHub Pages menu](https://kendaleiv.github.io/games/).
+Eleven browser games in one place. Choose a game from the [GitHub Pages menu](https://kendaleiv.github.io/games/).
 
+- [Panda's Race Road](./pandas-race-road/) — Pick your driver and steer an auto-accelerating kart past bamboo on a 3D rainbow road.
+- [Bamboo Race](./bamboo-race/) — Choose a racer and the Rainbow Race or Jungle Race, then jump over bamboo to beat the bunny.
 - [Carrot Stung by a Bee](./carrot-stung-by-a-bee/) — Wake in bed with the Queen, explore the woods, and hold at a triangle stage.
 - [Gobble Gobble Turkey](./gobble-gobble-turkey/) — Help a speedy pig jump over holes and beat the turkeys to the golden key.
 - [Grass Adventure](./grass-adventure/) — Explore a top-down pixel-art world inspired by a child's dictated adventure.
@@ -29,6 +31,8 @@ node --test get-sweetheart-out-of-magic-claw/tests/game.test.mjs
 node --test carrot-stung-by-a-bee/tests/game.test.mjs
 node --test woolly-mammoth-rescue/tests/game.test.mjs
 node --test groundhogs-winner-trophy/tests/race.test.mjs
+node --test bamboo-race/tests/game.test.mjs
+node --test pandas-race-road/tests/game.test.mjs
 ```
 
 Porcupine Spikey and Panda's Hideout have independent test suites and game-specific expectations. Only the browser-simulation harness in `test/platformer-harness.cjs` is shared infrastructure; neither suite loads or compares against the other game. Keep gameplay regression tests local to each game as they evolve.
@@ -52,4 +56,4 @@ Use the corresponding game/test path for another suite. Without `GAME_TEST_REPOR
 
 ## Publishing
 
-Set **Settings → Pages → Source** to **GitHub Actions**. The [CI workflow](./.github/workflows/ci.yml) runs on pull requests targeting `main` in one job that tests all nine games and stages the static site into `_site/`. It has read-only repository permissions, no environment, no artifact uploads, and creates no deployment records. The [deployment workflow](./.github/workflows/deploy.yml) runs on pushes to `main` or manually from the Actions tab. Its single job also tests all nine games and stages the site, then uploads the required Pages artifact and deploys using the `github-pages` environment. In both workflows, the remaining independent suites still run if another fails, but site preparation and deployment require all tests to pass. Tests, package metadata, and nested workflows are not part of the published site. The menu uses relative links so it works under `/games/`.
+Set **Settings → Pages → Source** to **GitHub Actions**. The [CI workflow](./.github/workflows/ci.yml) runs on pull requests targeting `main` in one job that tests all games and stages the static site into `_site/`. It has read-only repository permissions, no environment, no artifact uploads, and creates no deployment records. The [deployment workflow](./.github/workflows/deploy.yml) runs on pushes to `main` or manually from the Actions tab. Its single job also tests all games and stages the site, then uploads the required Pages artifact and deploys using the `github-pages` environment. In both workflows, the remaining independent suites still run if another fails, but site preparation and deployment require all tests to pass. Tests, package metadata, and nested workflows are not part of the published site. The menu uses relative links so it works under `/games/`.

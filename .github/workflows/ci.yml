@@ -70,6 +70,16 @@ jobs:
         working-directory: groundhogs-winner-trophy
         run: node --test tests/race.test.mjs
 
+      - name: Test Bamboo Race
+        if: ${{ !cancelled() }}
+        working-directory: bamboo-race
+        run: node --test tests/game.test.mjs
+
+      - name: Test Panda's Race Road
+        if: ${{ !cancelled() }}
+        working-directory: pandas-race-road
+        run: node --test tests/game.test.mjs
+
       - name: Prepare static site
         run: |
           install -Dm644 index.html _site/index.html
@@ -82,3 +92,5 @@ jobs:
           install -Dm644 -t _site/carrot-stung-by-a-bee carrot-stung-by-a-bee/{index.html,style.css,game.mjs,ui.mjs}
           install -Dm644 -t _site/woolly-mammoth-rescue woolly-mammoth-rescue/{index.html,style.css,engine.mjs,game.mjs}
           install -Dm644 -t _site/groundhogs-winner-trophy groundhogs-winner-trophy/{index.html,style.css,race.mjs,scene.mjs,game.mjs}
+          install -Dm644 -t _site/bamboo-race bamboo-race/{index.html,style.css,engine.mjs,game.mjs}
+          install -Dm644 -t _site/pandas-race-road pandas-race-road/{index.html,style.css,engine.mjs,game.mjs,scene.mjs,groundhog.svg}
