@@ -1,6 +1,6 @@
 # Games
 
-Eight browser games in one place. Choose a game from the [GitHub Pages menu](https://kendaleiv.github.io/games/).
+Nine browser games in one place. Choose a game from the [GitHub Pages menu](https://kendaleiv.github.io/games/).
 
 - [Carrot Stung by a Bee](./carrot-stung-by-a-bee/) — Wake in bed with the Queen, explore the woods, and hold at a triangle stage.
 - [Gobble Gobble Turkey](./gobble-gobble-turkey/) — Help a speedy pig jump over holes and beat the turkeys to the golden key.
@@ -10,6 +10,7 @@ Eight browser games in one place. Choose a game from the [GitHub Pages menu](htt
 - [Get the Wooley Mammoth Out of Magic Claw](./get-the-wooley-mammoth-out-of-magic-claw/) — Choose Mama Mammoth, Piggy, Kitty, or Otter for a different story and rescue target. Use the arrow keys or touch controls to rescue one little one per level in 100 seconds, then help the family leave the store.
 - [Get Sweetheart Out of Magic Claw](./get-sweetheart-out-of-magic-claw/) — Rescue Sweetheart the panda or Bamboo the stalk past rainbow stars and rainbows across ten timed levels.
 - [Woolly Mammoth Rescue](./woolly-mammoth-rescue/) — As Mama Woolly Mammoth, get laser eyes from a magic gem, dodge skeletons, a sword guy, barrels, and hidden falling rocks, press the green, purple, and rainbow switches, then jump on Will the dragon three times to free three babies. Turn your phone sideways to keep the game and touch controls on screen without scrolling.
+- [Groundhogs Winner Trophy](./groundhogs-winner-trophy/) — Race as Spikey the porcupine, Baby Piggy, or Hamster against one randomly chosen rival. The kart accelerates automatically; steer with the on-screen stick or left/right arrows. Choose a desert, grassland, neighborhood, or random track.
 
 Each folder preserves the original game's files, including its README, license, and any tests. The nested workflows are kept for reference; only the root workflows run here.
 
@@ -27,6 +28,7 @@ node --test get-the-wooley-mammoth-out-of-magic-claw/tests/game.test.mjs
 node --test get-sweetheart-out-of-magic-claw/tests/game.test.mjs
 node --test carrot-stung-by-a-bee/tests/game.test.mjs
 node --test woolly-mammoth-rescue/tests/game.test.mjs
+node --test groundhogs-winner-trophy/tests/race.test.mjs
 ```
 
 Porcupine Spikey and Panda's Hideout have independent test suites and game-specific expectations. Only the browser-simulation harness in `test/platformer-harness.cjs` is shared infrastructure; neither suite loads or compares against the other game. Keep gameplay regression tests local to each game as they evolve.
@@ -50,4 +52,4 @@ Use the corresponding game/test path for another suite. Without `GAME_TEST_REPOR
 
 ## Publishing
 
-Set **Settings → Pages → Source** to **GitHub Actions**. The [CI workflow](./.github/workflows/ci.yml) runs on pull requests targeting `main` in one job that tests all eight games and stages the static site into `_site/`. It has read-only repository permissions, no environment, no artifact uploads, and creates no deployment records. The [deployment workflow](./.github/workflows/deploy.yml) runs on pushes to `main` or manually from the Actions tab. Its single job also tests all eight games and stages the site, then uploads the required Pages artifact and deploys using the `github-pages` environment. In both workflows, the remaining independent suites still run if another fails, but site preparation and deployment require all tests to pass. Tests, package metadata, and nested workflows are not part of the published site. The menu uses relative links so it works under `/games/`.
+Set **Settings → Pages → Source** to **GitHub Actions**. The [CI workflow](./.github/workflows/ci.yml) runs on pull requests targeting `main` in one job that tests all nine games and stages the static site into `_site/`. It has read-only repository permissions, no environment, no artifact uploads, and creates no deployment records. The [deployment workflow](./.github/workflows/deploy.yml) runs on pushes to `main` or manually from the Actions tab. Its single job also tests all nine games and stages the site, then uploads the required Pages artifact and deploys using the `github-pages` environment. In both workflows, the remaining independent suites still run if another fails, but site preparation and deployment require all tests to pass. Tests, package metadata, and nested workflows are not part of the published site. The menu uses relative links so it works under `/games/`.

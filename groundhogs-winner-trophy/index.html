@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A 3D animal kart racer. Pick your driver and steer to the trophy.">
+  <meta name="theme-color" content="#211a39">
+  <title>Groundhogs Winner Trophy</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.mjs"></script>
+</head>
+<body>
+  <main>
+    <canvas id="world" aria-hidden="true"></canvas>
+    <section id="garage" class="overlay" aria-labelledby="title">
+      <div class="board">
+        <a class="home" href="../">← All games</a>
+        <header class="hero">
+          <span class="trophy" aria-hidden="true">🏆</span>
+          <div>
+            <p class="eyebrow">THE TWO-KART CUP</p>
+            <h1 id="title">Groundhogs <span>Winner Trophy</span></h1>
+          </div>
+        </header>
+        <fieldset>
+          <legend><span>01</span> Pick your racer</legend>
+          <div class="choices" id="racers"></div>
+        </fieldset>
+        <fieldset>
+          <legend><span>02</span> Pick a track</legend>
+          <div class="choices" id="tracks"></div>
+          <p id="track-hint"></p>
+        </fieldset>
+        <button id="start" class="primary" type="button">Start race <span aria-hidden="true">↗</span></button>
+        <p class="instructions">Auto throttle · Drag the stick or steer with ← →</p>
+      </div>
+    </section>
+
+    <section id="cockpit" aria-label="Race" tabindex="-1" hidden>
+      <div class="dash">
+        <div class="badge">
+          <span id="circuit"></span>
+          <strong id="lap"></strong>
+        </div>
+        <div class="badge rank">
+          <span id="rival"></span>
+          <strong id="place"></strong>
+        </div>
+        <button id="exit" type="button">Garage</button>
+      </div>
+      <div id="progress" aria-hidden="true"><i></i></div>
+      <p id="callout" role="status"></p>
+      <div class="controls">
+        <div id="stick" aria-hidden="true"><span id="knob"></span></div>
+        <p>STEER</p>
+      </div>
+      <div class="speed" aria-hidden="true"><strong id="speed">0</strong><span>AUTO</span></div>
+    </section>
+
+    <section id="results" class="overlay" aria-labelledby="outcome" hidden>
+      <div class="board results-board">
+        <p class="trophy" id="medal" aria-hidden="true"></p>
+        <p class="eyebrow" id="result-track"></p>
+        <h2 id="outcome" tabindex="-1"></h2>
+        <p id="details"></p>
+        <button id="rematch" class="primary" type="button">Race again <span aria-hidden="true">↗</span></button>
+        <button id="back" type="button">Back to garage</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
