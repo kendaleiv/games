@@ -19,10 +19,12 @@ fieldset { margin: 0 0 .6rem; border: 0; padding: 0; }
 legend { padding: 0 0 .45rem; margin: auto; font-size: 1.15rem; font-weight: 800; }
 .racers { display: grid; grid-template-columns: repeat(4, 1fr); gap: .25rem; }
 .racers label { display: grid; justify-items: center; align-content: center; gap: .1rem; border: 1px solid #9176bd; border-radius: .55rem; font-size: clamp(.68rem, 2vw, .9rem); padding: .25rem; cursor: pointer; }
-.racers label:has(input:checked) { background: #664a9e; border-color: #ffe193; }
+.tracks { display: grid; grid-template-columns: repeat(2, 1fr); gap: .25rem; }
+.tracks label { display: flex; align-items: center; justify-content: center; gap: .25rem; border: 1px solid #9176bd; border-radius: .55rem; font-size: .85rem; padding: .3rem; cursor: pointer; }
+.racers label:has(input:checked), .tracks label:has(input:checked) { background: #664a9e; border-color: #ffe193; }
 .racers span { font-size: 1.4rem; }
 .racers img { width: 1.65rem; height: 1.65rem; }
-.racers input { margin: .15rem 0; accent-color: #ffdc83; }
+form input { margin: .15rem 0; accent-color: #ffdc83; }
 button { font: inherit; font-weight: 800; color: #2e2043; background: #ffdc83; border: 0; border-radius: .6rem; padding: .55rem 1rem; cursor: pointer; }
 button:focus-visible, input:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 h2 { margin: 0 0 .65rem; }

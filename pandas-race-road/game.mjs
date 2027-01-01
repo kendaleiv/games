@@ -1,4 +1,4 @@
-import { advance, clamp, createRace, finish, racers } from "./engine.mjs";
+import { advance, clamp, createRace, finish, racers, tracks } from "./engine.mjs";
 import { drawScene } from "./scene.mjs";
 
 const canvas = document.querySelector("#road");
@@ -6,6 +6,8 @@ const ctx = canvas.getContext("2d");
 const stick = document.querySelector("#stick");
 const setup = document.querySelector("#setup");
 const choices = document.querySelector("#racers");
+const trackChoices = document.querySelector("#tracks");
+const trackName = document.querySelector("#track-name");
 const hud = document.querySelector("#hud");
 const driver = document.querySelector("#driver");
 const progress = document.querySelector("#progress");
@@ -14,6 +16,7 @@ const results = document.querySelector("#results");
 const outcome = document.querySelector("#outcome");
 const again = document.querySelector("#again");
 let character = "panda";
+let track = "rainbow";
 let race = null;
 let pointer = null;
 let touchSteering = 0;
@@ -22,12 +25,16 @@ let lastTime = null;
 let elapsed = 0;
 const step = 1 / 120;
 
-for (const [id, racer] of Object.entries(racers)) {
+function radio(name, value, checked) {
   const input = document.createElement("input");
   input.type = "radio";
-  input.name = "character";
-  input.value = id;
-  input.checked = id === character;
+  input.name = name;
+  input.value = value;
+  input.checked = checked;
+  return input;
+}
+
+for (const [id, racer] of Object.entries(racers)) {
   const icon = document.createElement(id === "groundhog" ? "img" : "span");
   if (id === "groundhog") {
     icon.src = "./groundhog.svg";
@@ -37,12 +44,29 @@ for (const [id, racer] of Object.entries(racers)) {
     icon.textContent = racer.icon;
   }
   const label = document.createElement("label");
-  label.append(icon, racer.name, input);
+  label.append(icon, racer.name, radio("character", id, id === character));
   choices.append(label);
 }
-setup.addEventListener("change", event => {
-  character = event.target.value;
-  drawScene(ctx, race, character);
+for (const [id, course] of Object.entries(tracks)) {
+  const label = document.createElement("label");
+  label.append(radio("track", id, id === track), course.name);
+  trackChoices.append(label);
+}
+
+function readSelection() {
+  const selection = new FormData(setup);
+  character = selection.get("character");
+  track = selection.get("track");
+  trackName.textContent = tracks[track].name;
+}
+
+function render() {
+  drawScene(ctx, race, race?.character ?? character, race?.track ?? track);
+}
+
+setup.addEventListener("change", () => {
+  readSelection();
+  render();
 });
 
 function resetStick() {
@@ -83,7 +107,8 @@ window.addEventListener("blur", () => { keys.clear(); resetStick(); });
 
 setup.addEventListener("submit", event => {
   event.preventDefault();
-  race = createRace(character);
+  readSelection();
+  race = createRace(character, track);
   driver.textContent = racers[character].name;
   progress.textContent = "0% · 0 bumps";
   keys.clear();
@@ -100,14 +125,14 @@ again.addEventListener("click", () => {
   hud.hidden = results.hidden = true;
   setup.hidden = false;
   setup.querySelector(":checked").focus();
-  drawScene(ctx, race, character);
+  render();
 });
 
 function resize() {
   const scale = Math.min(2, window.devicePixelRatio || 1);
   canvas.width = Math.round(canvas.clientWidth * scale);
   canvas.height = Math.round(canvas.clientHeight * scale);
-  drawScene(ctx, race, character);
+  render();
 }
 new ResizeObserver(resize).observe(canvas);
 
@@ -120,9 +145,10 @@ function frame(time) {
       elapsed -= step;
     }
     progress.textContent = `${Math.min(100, Math.floor(race.z / finish * 100))}% · ${race.hits} ${race.hits === 1 ? "bump" : "bumps"}`;
-    drawScene(ctx, race, character);
+    render();
     if (race.result) {
-      outcome.textContent = race.result === "win" ? "You won the rainbow race!" : "The bunny won this time!";
+      const name = tracks[race.track].name;
+      outcome.textContent = race.result === "win" ? `You won ${name}!` : `The bunny won ${name}!`;
       resetStick();
       stick.hidden = setup.hidden = true;
       results.hidden = overlay.hidden = false;
@@ -132,5 +158,6 @@ function frame(time) {
   lastTime = time;
   requestAnimationFrame(frame);
 }
+readSelection();
 resize();
 requestAnimationFrame(frame);

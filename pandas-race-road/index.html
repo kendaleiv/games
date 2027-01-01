@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Steer your kart down a 3D rainbow road and dodge the bamboo.">
+  <meta name="description" content="Choose a racer and steer your kart past bamboo on 3D rainbow and jungle tracks.">
   <title>Panda's Race Road</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./style.css">
@@ -14,10 +14,10 @@
     <header>
       <a href="../">&larr; All games</a>
       <h1>Panda's Race Road</h1>
-      <p>Rainbow track</p>
+      <p id="track-name"></p>
     </header>
-    <section class="game" aria-label="Rainbow track">
-      <canvas id="road" aria-label="3D rainbow road with bamboo obstacles"></canvas>
+    <section class="game" aria-label="Race">
+      <canvas id="road" aria-label="3D race track with bamboo obstacles"></canvas>
       <div class="hud" id="hud" hidden>
         <span id="driver"></span>
         <span id="progress"></span>
@@ -33,11 +33,15 @@
             <legend>Pick your racer</legend>
             <div class="racers" id="racers"></div>
           </fieldset>
+          <fieldset>
+            <legend>Pick your track</legend>
+            <div class="tracks" id="tracks"></div>
+          </fieldset>
           <button type="submit">Start race</button>
         </form>
         <div id="results" hidden>
           <h2 id="outcome" role="status"></h2>
-          <button id="again" type="button">Choose racer</button>
+          <button id="again" type="button">Race again</button>
         </div>
       </div>
     </section>

@@ -1,10 +1,13 @@
-import { bamboo, centerAt, finish, racers, roadHalfWidth } from "./engine.mjs";
+import { finish, racers, roadHalfWidth, tracks } from "./engine.mjs";
 
 const rainbow = ["#fc597a", "#ff9f59", "#ffe674", "#65dca7", "#69b9ff", "#ad83fa"];
 const groundhog = new Image();
 groundhog.src = new URL("./groundhog.svg", import.meta.url);
 
-export function drawScene(ctx, race, character) {
+export function drawScene(ctx, race, character, track) {
+  const { bamboo, centerAt } = tracks[track];
+  const jungle = track === "jungle";
+  const road = jungle ? ["#b48358", "#ca9b6c", "#b48358"] : rainbow;
   const { width, height } = ctx.canvas;
   const horizon = height * .32;
   const focal = height * .9;
@@ -34,9 +37,9 @@ export function drawScene(ctx, race, character) {
     polygon([[l,y,n],[r,y,n],[r,t,n],[l,t,n]], colors[0]);
   }
   const sky = ctx.createLinearGradient(0, 0, 0, height);
-  sky.addColorStop(0, "#5749af");
-  sky.addColorStop(.43, "#f7bfe2");
-  sky.addColorStop(1, "#7474cf");
+  sky.addColorStop(0, jungle ? "#2e796a" : "#5749af");
+  sky.addColorStop(.43, jungle ? "#d7ed9f" : "#f7bfe2");
+  sky.addColorStop(1, jungle ? "#396c4a" : "#7474cf");
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, width, height);
   ctx.fillStyle = "#fff2be";
@@ -46,32 +49,49 @@ export function drawScene(ctx, race, character) {
   for (let i = 0; i < 13; i++) {
     const x = ((i * 173 - z * .5) % (width + 180) + width + 180) % (width + 180) - 90;
     const y = horizon + Math.sin(i * 5) * height * .13;
-    ctx.fillStyle = i % 2 ? "#f8dcf044" : "#ffffff54";
+    ctx.fillStyle = jungle ? "#396c4a70" : i % 2 ? "#f8dcf044" : "#ffffff54";
     ctx.beginPath();
     ctx.ellipse(x, y, 44 + i % 4 * 13, 9 + i % 3 * 5, 0, 0, 2 * Math.PI);
     ctx.fill();
   }
 
-  const stripe = roadHalfWidth * 2 / rainbow.length;
+  const stripe = roadHalfWidth * 2 / road.length;
   const near = cameraZ + 3;
   const far = cameraZ + 130;
   for (let end = Math.ceil(far / 2) * 2; end > near; end -= 2) {
     const start = Math.max(near, end - 2);
     const a = centerAt(start) - roadHalfWidth;
     const b = centerAt(end) - roadHalfWidth;
-    for (let i = 0; i < rainbow.length; i++) {
+    for (let i = 0; i < road.length; i++) {
       const l = i * stripe, r = l + stripe + .025;
-      polygon([[a+l,0,start],[a+r,0,start],[b+r,0,end],[b+l,0,end]], rainbow[i]);
+      polygon([[a+l,0,start],[a+r,0,start],[b+r,0,end],[b+l,0,end]], road[i]);
       if (Math.round(end / 2) % 4 === 0) {
         polygon([[a+l,0,start],[a+r,0,start],[b+r,0,end],[b+l,0,end]], "#2c175921");
       }
     }
     for (const offset of [0, roadHalfWidth * 2 - .09]) {
-      polygon([[a+offset,0,start],[a+offset+.09,0,start],[b+offset+.09,0,end],[b+offset,0,end]], "#fff5fd");
+      polygon([[a+offset,0,start],[a+offset+.09,0,start],[b+offset+.09,0,end],[b+offset,0,end]],
+        jungle ? "#e5d79a" : "#fff5fd");
     }
   }
 
   const objects = [];
+  if (jungle) {
+    for (let depth = Math.ceil((near + 2) / 8) * 8; depth < far; depth += 8) {
+      const side = depth % 16 === 0 ? -1 : 1;
+      objects.push([depth, () => {
+        const x = centerAt(depth) + side * (roadHalfWidth + 2 + Math.cos(depth) * .8);
+        const crown = 3.3 + Math.sin(depth) * .8;
+        box(x, 0, depth, .48, crown, .5, ["#74533a", "#533d30", "#9b7251"]);
+        const [sx, sy] = project([x, crown, depth]);
+        const size = focal / (depth - cameraZ);
+        ctx.fillStyle = side < 0 ? "#2c7449" : "#357c42";
+        ctx.beginPath();
+        ctx.ellipse(sx, sy, size * 1.7, size * 1.05, 0, 0, 2 * Math.PI);
+        ctx.fill();
+      }]);
+    }
+  }
   for (const [depth, offset] of bamboo) {
     if (depth < near + 1 || depth > far) continue;
     objects.push([depth, () => {

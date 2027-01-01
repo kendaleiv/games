@@ -1,9 +1,8 @@
 # Games
 
-Eleven browser games in one place. Choose a game from the [GitHub Pages menu](https://kendaleiv.github.io/games/).
+Ten browser games in one place. Choose a game from the [GitHub Pages menu](https://kendaleiv.github.io/games/).
 
-- [Panda's Race Road](./pandas-race-road/) — Pick your driver and steer an auto-accelerating kart past bamboo on a 3D rainbow road.
-- [Bamboo Race](./bamboo-race/) — Choose a racer and the Rainbow Race or Jungle Race, then jump over bamboo to beat the bunny.
+- [Panda's Race Road](./pandas-race-road/) — Pick your driver and steer an auto-accelerating kart past bamboo in Rainbow Race or Jungle Race.
 - [Carrot Stung by a Bee](./carrot-stung-by-a-bee/) — Wake in bed with the Queen, explore the woods, and hold at a triangle stage.
 - [Gobble Gobble Turkey](./gobble-gobble-turkey/) — Help a speedy pig jump over holes and beat the turkeys to the golden key.
 - [Grass Adventure](./grass-adventure/) — Explore a top-down pixel-art world inspired by a child's dictated adventure.
@@ -31,7 +30,6 @@ node --test get-sweetheart-out-of-magic-claw/tests/game.test.mjs
 node --test carrot-stung-by-a-bee/tests/game.test.mjs
 node --test woolly-mammoth-rescue/tests/game.test.mjs
 node --test groundhogs-winner-trophy/tests/race.test.mjs
-node --test bamboo-race/tests/game.test.mjs
 node --test pandas-race-road/tests/game.test.mjs
 ```
 
